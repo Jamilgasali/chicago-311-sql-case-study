@@ -3,7 +3,9 @@
 SQL analysis of Chicago 311 service requests: which problems take longest to fix, how demand changes month to month, and which neighborhoods wait longest.
 
 **Tools:** SQL (SQLite), Python (pandas, requests)
-**Data:** [Chicago 311 Service Requests](https://data.cityofchicago.org/d/v6vf-nfxy), City of Chicago Data Portal. Last 12 months, excluding information-only calls and requests the city marked as duplicates.
+**Data:** [Chicago 311 Service Requests](https://data.cityofchicago.org/d/v6vf-nfxy), City of Chicago Data Portal. Last 12 months, excluding information-only calls, aircraft noise complaints and requests the city marked as duplicates.
+
+**Why aircraft noise complaints are excluded:** in the raw data they made up 448,318 of 1,333,059 requests (34%), all in the O'Hare area and closed the same day. They aren't service work like potholes or rodents, so leaving them in would have made them the top request type and pulled every average close time toward zero.
 
 ## Key Findings
 _(Write your 3 most interesting results here when you're done.)_

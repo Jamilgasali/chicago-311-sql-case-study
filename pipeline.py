@@ -19,6 +19,11 @@ import requests
 API_URL = "https://data.cityofchicago.org/resource/v6vf-nfxy.json"
 DB_PATH = "chicago311.db"
 PAGE_SIZE = 25000
+
+# Not service work: info-only calls, and aircraft noise complaints, which are
+# logged automatically in huge numbers (about a third of all requests) and
+# closed the same day, so they would distort every count and average.
+EXCLUDED_TYPES = {"311 INFORMATION ONLY CALL", "Aircraft Noise Complaint"}
 COLUMNS = ["sr_number", "sr_type", "owner_department", "origin", "status",
            "created_date", "closed_date", "community_area", "ward", "duplicate"]
 
@@ -71,7 +76,7 @@ def extract(months):
                       "$order": ":id", "$limit": PAGE_SIZE, "$offset": offset}
             print(f"  Requesting {month_start:%Y-%m} rows {offset:,}-{offset + PAGE_SIZE:,}...", flush=True)
             page = fetch_page(params)
-            kept = [r for r in page if r.get("sr_type") != "311 INFORMATION ONLY CALL"]
+            kept = [r for r in page if r.get("sr_type") not in EXCLUDED_TYPES]
             rows.extend(kept)
             month_rows += len(kept)
             if len(page) < PAGE_SIZE:
