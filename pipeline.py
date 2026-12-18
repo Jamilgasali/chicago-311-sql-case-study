@@ -3,7 +3,7 @@ Chicago 311 pipeline: download service requests from the Chicago Data Portal,
 clean them, and load them into a SQLite database (chicago311.db).
 
 Usage:
-    python3 pipeline.py             # last 12 months of real data
+    python3 pipeline.py             # last 12 months of real data (downloads one month at a time)
     python3 pipeline.py --months 6  # smaller download
     python3 pipeline.py --sample    # fake data, for testing without internet
 """
@@ -18,7 +18,7 @@ import requests
 
 API_URL = "https://data.cityofchicago.org/resource/v6vf-nfxy.json"
 DB_PATH = "chicago311.db"
-PAGE_SIZE = 50000
+PAGE_SIZE = 25000
 COLUMNS = ["sr_number", "sr_type", "owner_department", "origin", "status",
            "created_date", "closed_date", "community_area", "ward", "duplicate"]
 
@@ -40,30 +40,44 @@ COMMUNITY_AREAS = [
 ]
 
 
+def fetch_page(params):
+    """One API request, with retries for slow responses."""
+    for attempt in range(4):
+        try:
+            resp = requests.get(API_URL, params=params, timeout=300)
+            resp.raise_for_status()
+            return resp.json()
+        except requests.RequestException as err:
+            if attempt == 3:
+                raise
+            wait = 10 * (attempt + 1)
+            print(f"  Request failed ({err.__class__.__name__}), retrying in {wait}s...")
+            time.sleep(wait)
+
+
 def extract(months):
-    """Download requests created in the last `months` months, page by page."""
-    since = (datetime.now() - timedelta(days=30 * months)).strftime("%Y-%m-%dT00:00:00")
-    where = f"created_date >= '{since}' AND sr_type != '311 INFORMATION ONLY CALL'"
-    rows, offset = [], 0
-    while True:
-        params = {"$select": ",".join(COLUMNS), "$where": where,
-                  "$order": "sr_number", "$limit": PAGE_SIZE, "$offset": offset}
-        for attempt in range(3):
-            try:
-                resp = requests.get(API_URL, params=params, timeout=120)
-                resp.raise_for_status()
+    """Download requests one month at a time (small requests are much faster)."""
+    today = datetime.now()
+    start = (today.replace(day=1) - timedelta(days=30 * (months - 1))).replace(day=1)
+    rows = []
+    month_start = start
+    while month_start <= today:
+        next_month = (month_start + timedelta(days=32)).replace(day=1)
+        where = (f"created_date >= '{month_start:%Y-%m-%dT00:00:00}' "
+                 f"AND created_date < '{next_month:%Y-%m-%dT00:00:00}'")
+        offset, month_rows = 0, 0
+        while True:
+            params = {"$select": ",".join(COLUMNS), "$where": where,
+                      "$order": ":id", "$limit": PAGE_SIZE, "$offset": offset}
+            page = fetch_page(params)
+            kept = [r for r in page if r.get("sr_type") != "311 INFORMATION ONLY CALL"]
+            rows.extend(kept)
+            month_rows += len(kept)
+            if len(page) < PAGE_SIZE:
                 break
-            except requests.RequestException as err:
-                if attempt == 2:
-                    raise
-                print(f"  Request failed ({err}), retrying...")
-                time.sleep(5)
-        page = resp.json()
-        rows.extend(page)
-        print(f"  Downloaded {len(rows):,} rows")
-        if len(page) < PAGE_SIZE:
-            break
-        offset += PAGE_SIZE
+            offset += PAGE_SIZE
+        print(f"  {month_start:%Y-%m}: {month_rows:,} requests (total {len(rows):,})")
+        month_start = next_month
     return pd.DataFrame(rows)
 
 
