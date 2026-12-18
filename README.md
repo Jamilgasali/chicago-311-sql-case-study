@@ -41,7 +41,7 @@ python3 run_queries.py
 
 | total_requests | first_request | last_request |
 | --- | --- | --- |
-| 1,333,059 | 2026-01-01 00:14:01 | 2026-12-17 16:14:38 |
+| 884,741 | 2026-01-01 00:14:01 | 2026-12-17 16:14:38 |
 
 **What it means:**
 
@@ -50,7 +50,6 @@ python3 run_queries.py
 
 | sr_type | requests |
 | --- | --- |
-| Aircraft Noise Complaint | 448,318 |
 | Graffiti Removal Request | 90,504 |
 | Abandoned Vehicle Complaint | 51,163 |
 | Garbage Cart Maintenance | 50,701 |
@@ -60,6 +59,7 @@ python3 run_queries.py
 | Tree Trim Request (NO LONGER BEING ACCEPTED) | 37,823 |
 | Pothole in Street Complaint | 37,108 |
 | Street Light Out Complaint | 29,838 |
+| Traffic Signal Out Complaint | 23,783 |
 
 **What it means:**
 
@@ -68,18 +68,18 @@ python3 run_queries.py
 
 | created_month | requests |
 | --- | --- |
-| 2026-01 | 88,352 |
-| 2026-02 | 86,165 |
-| 2026-03 | 110,963 |
-| 2026-04 | 123,465 |
-| 2026-05 | 116,400 |
-| 2026-06 | 153,930 |
-| 2026-07 | 140,567 |
-| 2026-08 | 135,554 |
-| 2026-09 | 116,864 |
-| 2026-10 | 109,558 |
-| 2026-11 | 97,447 |
-| 2026-12 | 53,794 |
+| 2026-01 | 63,669 |
+| 2026-02 | 58,455 |
+| 2026-03 | 75,970 |
+| 2026-04 | 79,916 |
+| 2026-05 | 74,598 |
+| 2026-06 | 113,505 |
+| 2026-07 | 97,138 |
+| 2026-08 | 87,003 |
+| 2026-09 | 73,137 |
+| 2026-10 | 66,488 |
+| 2026-11 | 58,664 |
+| 2026-12 | 36,198 |
 
 **What it means:**
 
@@ -88,18 +88,18 @@ python3 run_queries.py
 
 | created_month | requests | change | pct_change |
 | --- | --- | --- | --- |
-| 2026-01 | 88,352 |  |  |
-| 2026-02 | 86,165 | -2,187 | -2.5 |
-| 2026-03 | 110,963 | 24,798 | 28.8 |
-| 2026-04 | 123,465 | 12,502 | 11.3 |
-| 2026-05 | 116,400 | -7,065 | -5.7 |
-| 2026-06 | 153,930 | 37,530 | 32.2 |
-| 2026-07 | 140,567 | -13,363 | -8.7 |
-| 2026-08 | 135,554 | -5,013 | -3.6 |
-| 2026-09 | 116,864 | -18,690 | -13.8 |
-| 2026-10 | 109,558 | -7,306 | -6.3 |
-| 2026-11 | 97,447 | -12,111 | -11.1 |
-| 2026-12 | 53,794 | -43,653 | -44.8 |
+| 2026-01 | 63,669 |  |  |
+| 2026-02 | 58,455 | -5,214 | -8.2 |
+| 2026-03 | 75,970 | 17,515 | 30.0 |
+| 2026-04 | 79,916 | 3,946 | 5.2 |
+| 2026-05 | 74,598 | -5,318 | -6.7 |
+| 2026-06 | 113,505 | 38,907 | 52.2 |
+| 2026-07 | 97,138 | -16,367 | -14.4 |
+| 2026-08 | 87,003 | -10,135 | -10.4 |
+| 2026-09 | 73,137 | -13,866 | -15.9 |
+| 2026-10 | 66,488 | -6,649 | -9.1 |
+| 2026-11 | 58,664 | -7,824 | -11.8 |
+| 2026-12 | 36,198 | -22,466 | -38.3 |
 
 **What it means:**
 
@@ -126,16 +126,16 @@ python3 run_queries.py
 
 | community_area | closed_requests | avg_days_to_close |
 | --- | --- | --- |
-| Edison Park | 3,017 | 22.4 |
-| Norwood Park | 12,527 | 21.8 |
-| East Garfield Park | 7,164 | 21.1 |
+| O'Hare | 2,638 | 23.6 |
+| Edison Park | 3,016 | 22.4 |
+| Norwood Park | 12,526 | 21.8 |
+| East Garfield Park | 7,162 | 21.1 |
 | North Lawndale | 11,426 | 20.4 |
 | Jefferson Park | 8,356 | 20.3 |
 | West Garfield Park | 6,597 | 20.2 |
 | Oakland | 1,084 | 20.2 |
-| Forest Glen | 7,218 | 18.9 |
+| Forest Glen | 7,217 | 18.9 |
 | Austin | 26,996 | 18.2 |
-| Beverly | 8,111 | 17.9 |
 
 **What it means:**
 
@@ -147,13 +147,15 @@ python3 run_queries.py
 | Abandoned Vehicle Complaint | Riverdale | 25.5 | 1 |
 | Abandoned Vehicle Complaint | Uptown | 24.9 | 2 |
 | Abandoned Vehicle Complaint | South Deering | 20.9 | 3 |
-| Aircraft Noise Complaint | O'Hare | 0.0 | 1 |
 | Garbage Cart Maintenance | Fuller Park | 43.9 | 1 |
 | Garbage Cart Maintenance | Rogers Park | 43.4 | 2 |
 | Garbage Cart Maintenance | Oakland | 42.7 | 3 |
 | Graffiti Removal Request | Lincoln Park | 4.0 | 1 |
 | Graffiti Removal Request | Lake View | 1.6 | 2 |
 | Graffiti Removal Request | West Ridge | 1.5 | 3 |
+| Rodent Baiting/Rat Complaint | Belmont Cragin | 7.3 | 1 |
+| Rodent Baiting/Rat Complaint | New City | 7.1 | 2 |
+| Rodent Baiting/Rat Complaint | North Center | 7.1 | 3 |
 | Tree Emergency | Gage Park | 7.4 | 1 |
 | Tree Emergency | North Lawndale | 6.2 | 2 |
 | Tree Emergency | Brighton Park | 6.2 | 3 |
@@ -201,7 +203,7 @@ python3 run_queries.py
 
 | day_type | closed_requests | avg_days_to_close |
 | --- | --- | --- |
-| Weekday | 974,875 | 10.3 |
-| Weekend | 272,790 | 6.8 |
+| Weekday | 670,500 | 15.0 |
+| Weekend | 128,847 | 14.4 |
 
 **What it means:**
