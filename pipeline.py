@@ -51,7 +51,7 @@ def fetch_page(params):
             if attempt == 3:
                 raise
             wait = 10 * (attempt + 1)
-            print(f"  Request failed ({err.__class__.__name__}), retrying in {wait}s...")
+            print(f"  Request failed ({err.__class__.__name__}), retrying in {wait}s...", flush=True)
             time.sleep(wait)
 
 
@@ -69,6 +69,7 @@ def extract(months):
         while True:
             params = {"$select": ",".join(COLUMNS), "$where": where,
                       "$order": ":id", "$limit": PAGE_SIZE, "$offset": offset}
+            print(f"  Requesting {month_start:%Y-%m} rows {offset:,}-{offset + PAGE_SIZE:,}...", flush=True)
             page = fetch_page(params)
             kept = [r for r in page if r.get("sr_type") != "311 INFORMATION ONLY CALL"]
             rows.extend(kept)
@@ -76,7 +77,7 @@ def extract(months):
             if len(page) < PAGE_SIZE:
                 break
             offset += PAGE_SIZE
-        print(f"  {month_start:%Y-%m}: {month_rows:,} requests (total {len(rows):,})")
+        print(f"  {month_start:%Y-%m}: {month_rows:,} requests (total {len(rows):,})", flush=True)
         month_start = next_month
     return pd.DataFrame(rows)
 
@@ -148,7 +149,7 @@ def main():
     parser.add_argument("--sample", action="store_true")
     args = parser.parse_args()
 
-    print("Extracting...")
+    print("Extracting...", flush=True)
     raw = make_sample() if args.sample else extract(args.months)
     print("Transforming...")
     df = transform(raw)
