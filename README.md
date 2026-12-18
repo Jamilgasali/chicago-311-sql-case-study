@@ -19,7 +19,12 @@ source venv/bin/activate
 pip install -r requirements.txt
 python3 pipeline.py
 ```
-This downloads the data and creates `chicago311.db`. Open it in [DB Browser for SQLite](https://sqlitebrowser.org) and run the queries in [`queries.sql`](queries.sql).
+`pipeline.py` downloads the data and creates `chicago311.db`.
+
+```bash
+python3 run_queries.py
+```
+`run_queries.py` runs every query in [`queries.sql`](queries.sql) and writes the results into this README. You can also open `chicago311.db` in [DB Browser for SQLite](https://sqlitebrowser.org) and run the queries one at a time.
 
 ## Data Model
 | Table | Columns |
@@ -59,7 +64,7 @@ This downloads the data and creates `chicago311.db`. Open it in [DB Browser for 
 
 **What it means:**
 
-### Q7. Within each request type, which community areas are slowest?
+### Q7. Within each of the 5 most common request types, which community areas are slowest?
 **Result:**
 
 **What it means:**
