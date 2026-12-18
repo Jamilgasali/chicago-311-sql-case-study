@@ -3,16 +3,14 @@
 SQL analysis of Chicago 311 service requests: which problems take longest to fix, how demand changes month to month, and which neighborhoods wait longest.
 
 **Tools:** SQL (SQLite), Python (pandas, requests)
-**Data:** [Chicago 311 Service Requests](https://data.cityofchicago.org/d/v6vf-nfxy), City of Chicago Data Portal. Last 12 months, excluding information-only calls, aircraft noise complaints and requests the city marked as duplicates.
+**Data:** [Chicago 311 Service Requests](https://data.cityofchicago.org/d/v6vf-nfxy), City of Chicago Data Portal. January 1 to December 17, 2026, excluding information-only calls, aircraft noise complaints and requests the city marked as duplicates.
 
 **Why aircraft noise complaints are excluded:** in the raw data they made up 448,318 of 1,333,059 requests (34%). Nearly all were logged in the O'Hare community area, where they closed in an average of 0.0 days. They aren't service work like potholes or rodents, so leaving them in would have made them the top request type and pulled every average close time toward zero.
 
 ## Key Findings
-_(Write your 3 most interesting results here when you're done.)_
-
-1.
-2.
-3.
+1. **Trees are the city's biggest category of work.** The three tree request types total 123,964 requests (14%), more than graffiti removal (90,504), the most common single type.
+2. **The real backlog is in long-term programs.** 84% of Sidewalk Inspection and 81% of Tree Removal Inspection requests are still open, and closed Shared Cost Sidewalk requests took an average of 316 days.
+3. **Demand is seasonal.** June had 113,505 requests, nearly twice February's 58,455, and June through August made up about a third of the year.
 
 ## How to Run
 ```bash
@@ -44,6 +42,7 @@ python3 run_queries.py
 | 884,741 | 2026-01-01 00:14:01 | 2026-12-17 16:14:38 |
 
 **What it means:**
+After cleaning, the data has 884,741 service requests from January 1 to December 17, 2026. That's 1,333,059 raw requests minus 448,318 aircraft noise complaints. December is only a partial month.
 
 ### Q2. What are the 10 most common request types?
 **Result:**
@@ -62,6 +61,7 @@ python3 run_queries.py
 | Traffic Signal Out Complaint | 23,783 |
 
 **What it means:**
+Graffiti removal is the most common single request type, with 90,504 requests (10% of the total). But the three tree request types (Tree Emergency, Tree Debris Clean-Up and Tree Trim) add up to 123,964 requests, or 14%, so trees are the city's biggest category of work. Tree Trim Requests are marked as no longer being accepted, yet 37,823 still came in this year.
 
 ### Q3. How many requests come in each month?
 **Result:**
@@ -82,6 +82,7 @@ python3 run_queries.py
 | 2026-12 | 36,198 |
 
 **What it means:**
+Requests follow the seasons. February had the fewest full-month requests (58,455), and June had the most (113,505), nearly twice as many. June through August made up about a third of the year's requests.
 
 ### Q4. How did each month's count change from the month before?
 **Result:**
@@ -102,6 +103,7 @@ python3 run_queries.py
 | 2026-12 | 36,198 | -22,466 | -38.3 |
 
 **What it means:**
+The biggest jumps were in March (+30.0%) and June (+52.2%). After June, requests fell every month. December's 38.3% drop isn't a real decline, because the data only runs through December 17.
 
 ### Q5. Which request types take the longest to close, on average?
 **Result:**
@@ -120,6 +122,7 @@ python3 run_queries.py
 | No Building Permit and Construction Violation | 1,957 | 52.2 |
 
 **What it means:**
+The slowest request types are long-term programs, not quick fixes. Closed Shared Cost Sidewalk Program requests took an average of 316 days, and Sidewalk Inspections took 205 days. These averages only include closed requests, so the real wait is longer: Q8 shows most of these requests are still open.
 
 ### Q6. Which 10 community areas have the slowest average close time?
 **Result:**
@@ -138,6 +141,7 @@ python3 run_queries.py
 | Austin | 26,996 | 18.2 |
 
 **What it means:**
+Five of the 10 slowest areas are on the Northwest Side (O'Hare, Edison Park, Norwood Park, Jefferson Park and Forest Glen), and four are on the West Side (East Garfield Park, North Lawndale, West Garfield Park and Austin). Austin stands out because it has by far the most closed requests on this list (26,996). Part of the gap may come from the mix of request types in each area, so a useful next step is comparing areas within the same request type, as Q7 does.
 
 ### Q7. Within each of the 5 most common request types, which community areas are slowest?
 **Result:**
@@ -161,6 +165,7 @@ python3 run_queries.py
 | Tree Emergency | Brighton Park | 6.2 | 3 |
 
 **What it means:**
+Close times depend much more on the type of request than on the neighborhood. Even the slowest areas for graffiti close requests in 4 days or less, while the slowest areas for garbage carts take about 43 days. For abandoned vehicles, Riverdale (25.5 days) and Uptown (24.9 days) are the slowest.
 
 ### Q8. What share of requests are still open, by request type?
 **Result:**
@@ -179,6 +184,7 @@ python3 run_queries.py
 | Street Light Pole Door Missing Complaint | 742 | 193 | 26.0 |
 
 **What it means:**
+The largest backlogs are in inspection and program requests. 84% of Sidewalk Inspection requests and 81% of Tree Removal Inspection requests (16,850 requests) are still open. Water Lead Test Kit requests are also high, at 66% open.
 
 ### Q9. Which open requests are the oldest?
 **Result:**
@@ -197,6 +203,7 @@ python3 run_queries.py
 | SR26-00001220 | Street Light Pole Damage Complaint | Dunning | 2026-01-01 11:56:00 | 350 |
 
 **What it means:**
+The oldest open requests date back to January 1, the first day in this data, so they've been open for about 350 days. Water Lead Test Kit requests make up 5 of the 10. Because the data starts in January, older open requests from earlier years aren't included.
 
 ### Q10. Are requests closed faster when they're created on weekdays or weekends?
 **Result:**
@@ -207,3 +214,4 @@ python3 run_queries.py
 | Weekend | 128,847 | 14.4 |
 
 **What it means:**
+There's almost no difference: weekday requests close in 15.0 days on average and weekend requests in 14.4 days. When a request is created doesn't meaningfully change how fast it gets resolved.
