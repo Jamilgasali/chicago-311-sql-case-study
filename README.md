@@ -2,7 +2,8 @@
 
 SQL analysis of Chicago 311 service requests: which problems take longest to fix, how demand changes month to month, and which neighborhoods wait longest.
 
-**Tools:** SQL (SQLite), Python (pandas, requests)
+**Tools:** SQL (SQLite), Python (pandas, requests), Tableau
+**Dashboard:** [View the interactive Tableau dashboard](https://public.tableau.com/app/profile/jamil.gasali/viz/Chicago311ServiceRequests/Overview)
 **Data:** [Chicago 311 Service Requests](https://data.cityofchicago.org/d/v6vf-nfxy), City of Chicago Data Portal. January 1 to December 17, 2026, excluding information-only calls, aircraft noise complaints and requests the city marked as duplicates.
 
 **Why aircraft noise complaints are excluded:** in the raw data they made up 448,318 of 1,333,059 requests (34%). Nearly all were logged in the O'Hare community area, where they closed in an average of 0.0 days. They aren't service work like potholes or rodents, so leaving them in would have made them the top request type and pulled every average close time toward zero.
@@ -25,6 +26,11 @@ python3 pipeline.py
 python3 run_queries.py
 ```
 `run_queries.py` runs every query in [`queries.sql`](queries.sql) and writes the results into this README. You can also open `chicago311.db` in [DB Browser for SQLite](https://sqlitebrowser.org) and run the queries one at a time.
+
+```bash
+python3 export_for_tableau.py
+```
+`export_for_tableau.py` saves the cleaned data as `tableau/chicago311_requests.csv`, the file used for the [Tableau dashboard](https://public.tableau.com/app/profile/jamil.gasali/viz/Chicago311ServiceRequests/Overview).
 
 ## Data Model
 | Table | Columns |
